@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #20201e;
+  background: #ebe8e3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --dark: #171717;
+  --gold: #c6a66b;
+  --cream: #f8f7f3;
+  --muted: #77756f;
+  --border: #e9e6df;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  background: #ebe8e3;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background: #ebe8e3;
+}
+
+#root {
+  width: 100%;
+  max-width: 430px !important;
+  min-height: 100dvh;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: #ffffff;
+  position: relative;
+  overflow-x: clip;
+  container-type: inline-size;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 430px) {
+  #root {
+    max-width: 100% !important;
+    box-shadow: none;
+  }
+}
