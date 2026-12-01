@@ -1,16 +1,14 @@
 import { sendReceipt } from "./api/email";
-import Admin from "./pages/AdminDashboard.jsx.jsx";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   getOrders,
   getOrderById,
-  prepareTestOrder,
   saveTestOrder
 } from "./api/order.js";
 import {
   testMayaCheckout,
   verifyMayaPayment
 } from "./api/payment";
-import { useEffect, useState } from "react";
 import { supabase } from "./api/supabase";
 import "./App.css";
 
@@ -33,52 +31,16 @@ import {
   CheckCircle2
 } from "lucide-react";
 
-import AIAssistant from "./pages/AIAssistant";
 import BottomNav from "./components/BottomNav";
 import ProductCard from "./components/ProductCard";
 import OfflineBanner from "./components/OfflineBanner";
 
 import { useCart } from "./context/CartContext";
 import { useAuth } from "./context/AuthContext";
-import { orderAPI } from "./api/api";
 import { getProducts } from "./api/aiRecommendations";
 
-const demoProducts = [
-  {
-    id: "1",
-    name: "Air Motion Runner",
-    category: "Running Shoes",
-    price: 2499,
-    stock: 10,
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
-    badge: "Best Seller"
-  },
-  {
-    id: "2",
-    name: "Classic Street Sneakers",
-    category: "Casual Shoes",
-    price: 1899,
-    stock: 10,
-    image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=700",
-    badge: "Popular"
-  },
-  {
-    id: "3",
-    name: "Urban White Sneakers",
-    category: "Sneakers",
-    price: 2199,
-    stock: 10,
-    image: "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=700"
-  },
-  {
-    id: "4",
-    name: "Sport Flex Shoes",
-    category: "Sports Shoes",
-    price: 2799,
-    stock: 10,
-    image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=700"
-  }
-];
+const Admin = lazy(() => import("./pages/AdminDashboard.jsx.jsx"));
+const AIAssistant = lazy(() => import("./pages/AIAssistant"));
 
 const peso = (value) =>
   Number(value || 0).toLocaleString("en-PH", {
@@ -223,8 +185,19 @@ function Home() {
 
           <div className="sole-shoe-floating">
             <img
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200"
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=720&q=65"
+              srcSet={[
+                "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=480&q=60 480w",
+                "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=720&q=65 720w",
+                "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1100&q=65 1100w",
+              ].join(", ")}
+              sizes="(max-width: 899px) 90vw, 45vw"
               alt="Featured red sneaker"
+              width="1200"
+              height="900"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
 
@@ -1212,9 +1185,14 @@ function Login() {
 
       <div className="sm-login-showcase">
         <img
-          src="/solemate-banner.png"
+          src="/solemate-banner.jpg"
           alt="SoleMate sneaker collection"
           className="sm-login-banner"
+          width="640"
+          height="708"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
       </div>
 
@@ -1553,7 +1531,7 @@ function Orders() {
       ))}
     </section>
   );
-}4
+}
 function ReceiptDemo() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -1988,7 +1966,11 @@ export default function App() {
       return <Navigate to="/admin" replace />;
     }
 
-    return <Admin />;
+    return (
+      <Suspense fallback={<div role="status">Loading dashboard…</div>}>
+        <Admin />
+      </Suspense>
+    );
   }
 
   if (location.pathname.startsWith("/admin")) {
@@ -2131,7 +2113,11 @@ export default function App() {
 
           <Route
             path="/ai-assistant"
-            element={<AIAssistant />}
+            element={
+              <Suspense fallback={<div role="status">Loading shoe finder…</div>}>
+                <AIAssistant />
+              </Suspense>
+            }
           />
 
           <Route
