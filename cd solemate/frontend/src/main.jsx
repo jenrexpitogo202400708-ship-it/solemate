@@ -17,3 +17,20 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     </BrowserRouter>
   </React.StrictMode>
 );
+
+// Keep service-worker setup out of the initial render window.
+window.addEventListener(
+  "load",
+  () => {
+    window.setTimeout(() => {
+      import("virtual:pwa-register")
+        .then(({ registerSW }) => {
+          registerSW({ immediate: true });
+        })
+        .catch((error) => {
+          console.error("Service worker registration failed:", error);
+        });
+    }, 5000);
+  },
+  { once: true }
+);
