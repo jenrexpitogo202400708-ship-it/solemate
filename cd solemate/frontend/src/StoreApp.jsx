@@ -1794,6 +1794,35 @@ export default function App() {
   const { user, authReady, logout } = useAuth();
   const location = useLocation();
 
+  useEffect(() => {
+    const googleFonts = document.createElement("link");
+    googleFonts.rel = "preconnect";
+    googleFonts.href = "https://fonts.googleapis.com";
+
+    const googleFontsFiles = document.createElement("link");
+    googleFontsFiles.rel = "preconnect";
+    googleFontsFiles.href = "https://fonts.gstatic.com";
+    googleFontsFiles.crossOrigin = "anonymous";
+
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href =
+      "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap";
+    stylesheet.media = "print";
+    stylesheet.onload = () => {
+      stylesheet.onload = null;
+      stylesheet.media = "all";
+    };
+
+    document.head.append(googleFonts, googleFontsFiles, stylesheet);
+
+    return () => {
+      googleFonts.remove();
+      googleFontsFiles.remove();
+      stylesheet.remove();
+    };
+  }, []);
+
   // Check existing login session
   if (!authReady) {
     return (
