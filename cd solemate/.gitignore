@@ -20,6 +20,7 @@ dist-ssr/
 
 # Vercel
 .vercel/
+backend/data/*.json
 
 # Editor directories and files
 .vscode/*

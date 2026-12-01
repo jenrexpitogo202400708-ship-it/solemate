@@ -7,6 +7,43 @@
     font-family: system-ui, sans-serif
 }
 
+@media (min-width: 900px) {
+  #root .sa {
+    display: grid !important;
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+    max-width: 1600px !important;
+    margin: 0 auto !important;
+    overflow: visible;
+  }
+
+  #root .sa > aside {
+    position: sticky !important;
+    top: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    height: 100dvh !important;
+    padding: 26px 20px !important;
+    gap: 12px !important;
+  }
+
+  #root .sa > aside button {
+    min-height: 46px;
+    padding: 12px 14px !important;
+    text-align: left;
+  }
+
+  #root .sa > aside button:last-child {
+    grid-column: auto;
+    margin-top: auto !important;
+  }
+
+  #root .sa > main {
+    min-width: 0 !important;
+    padding: clamp(24px, 4vw, 56px) !important;
+  }
+}
+
 .sa aside {
     background: #20201e;
     color: white;
@@ -332,7 +369,7 @@
   flex-direction: column !important;
   grid-template-columns: 1fr !important;
   width: 100% !important;
-  max-width: 430px !important;
+  max-width: none !important;
   min-width: 0 !important;
   min-height: 100dvh;
   margin: 0 auto !important;

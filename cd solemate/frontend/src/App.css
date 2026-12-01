@@ -3445,7 +3445,7 @@ select:focus-visible {
   grid-template-columns: 1fr !important;
   align-items: stretch !important;
   width: 100% !important;
-  max-width: 430px !important;
+  max-width: 100% !important;
   min-height: 100dvh !important;
   height: auto !important;
   margin: 0 auto !important;
@@ -3722,8 +3722,8 @@ select:focus-visible {
 
 #root {
   width: 100% !important;
-  max-width: 430px !important;
-  margin: 0 auto !important;
+  max-width: none !important;
+  margin: 0 !important;
   overflow-x: clip;
 }
 
@@ -3957,7 +3957,7 @@ select:focus-visible {
 #root .header,
 #root .site-header {
   width: 100% !important;
-  max-width: 430px !important;
+  max-width: none !important;
   min-width: 0 !important;
   flex-wrap: wrap !important;
   padding: 12px 16px !important;
@@ -4038,8 +4038,8 @@ select:focus-visible {
   left: 50% !important;
   right: auto !important;
   transform: translateX(-50%) !important;
-  width: min(100%, 430px) !important;
-  max-width: 430px !important;
+  width: min(100%, 1200px) !important;
+  max-width: 1200px !important;
   display: flex !important;
   justify-content: space-around !important;
   align-items: center !important;
@@ -4786,4 +4786,143 @@ select:focus-visible {
 
 #root .checkout-summary {
   position: static !important;
+}
+
+@media (min-width: 900px) {
+  #root .app-shell {
+    max-width: 1200px;
+  }
+
+  #root .header {
+    flex-wrap: nowrap !important;
+    padding: 12px clamp(28px, 5vw, 72px) !important;
+  }
+
+  #root .header-search {
+    width: min(400px, 48%);
+  }
+
+  #root .product-grid,
+  #root .products-grid,
+  #root .featured-grid,
+  #root .shoe-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+
+  #root .ai-results,
+  #root .ai-results-grid,
+  #root .ai-product-grid,
+  #root .recommendations-grid,
+  #root .recommendation-grid,
+  #root .recommendation-results,
+  #root .ai-recommendations {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #root .cart-layout,
+  #root .cart-grid,
+  #root .checkout-layout,
+  #root .checkout-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.8fr) !important;
+    align-items: start;
+    gap: 28px !important;
+  }
+
+  #root .product-details,
+  #root .product-detail-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 36px !important;
+  }
+
+  #root .checkout-summary {
+    position: sticky !important;
+    top: 24px;
+  }
+
+  #root .sole-hero-3d {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: center !important;
+    min-height: 560px !important;
+    padding: clamp(48px, 7vw, 96px) !important;
+    gap: clamp(32px, 5vw, 72px) !important;
+  }
+
+  #root .sole-hero-content h1 {
+    font-size: clamp(48px, 5vw, 72px) !important;
+  }
+
+  #root .sole-hero-actions {
+    flex-direction: row !important;
+    width: auto !important;
+    align-items: center !important;
+  }
+
+  #root .sole-hero-primary,
+  #root .sole-hero-secondary {
+    width: auto !important;
+    padding: 14px 20px !important;
+  }
+
+  #root .sole-hero-stage {
+    min-height: 420px !important;
+    overflow: visible !important;
+  }
+
+  #root .sole-shoe-floating {
+    max-width: 560px !important;
+  }
+
+  #root .sole-shoe-floating img {
+    height: clamp(320px, 35vw, 440px) !important;
+  }
+
+  #root .sole-floating-badge {
+    margin-top: 20px !important;
+    font-size: 13px !important;
+  }
+
+  #root .bottom-nav,
+  #root .bottom-navigation,
+  #root .mobile-nav {
+    width: min(100%, 1200px) !important;
+  }
+
+  #root .footer {
+    max-width: 1200px !important;
+    margin: 0 auto;
+  }
+
+  #root .sm-login-page {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    width: min(100% - 64px, 1120px) !important;
+    max-width: 1120px !important;
+    min-height: 680px !important;
+    margin: 40px auto !important;
+    border-radius: 20px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.12);
+  }
+
+  #root .sm-login-showcase {
+    min-height: 680px !important;
+    height: 100% !important;
+  }
+
+  #root .sm-login-banner {
+    position: absolute !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: cover !important;
+  }
+
+  #root .sm-login-right {
+    justify-content: center !important;
+    padding: 48px clamp(32px, 5vw, 72px) !important;
+  }
+
+  #root .sm-login-content {
+    max-width: 460px !important;
+  }
 }
